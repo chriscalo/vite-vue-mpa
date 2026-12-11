@@ -1,11 +1,15 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { globbySync } from "globby";
 import { htmlIncludes } from "common";
 
 const PRODUCTION = process.env.NODE_ENV === "production";
-const { dirname } = import.meta;
+// Vite bundles this file into node_modules/.vite-temp before running it, so
+// `import.meta.dirname` would name that folder. Vite does keep
+// `import.meta.url` pointing at this file.
+const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const input = htmlPageEntryPoints();
 printHtmlPageInfo(input);
