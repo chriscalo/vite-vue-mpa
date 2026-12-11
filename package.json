@@ -23,5 +23,9 @@
   "devDependencies": {
     "node": "^20.11.1",
     "nodemon": "^3.1.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "proxy-addr": "^2.0.8"
   }
 }
